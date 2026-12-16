@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Booking - Pimpale Ketaras</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .container {
+            max-width: 700px;
+            margin: 30px auto;
+            padding: 15px;
+        }
+
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px #0002;
+        }
+
+        .card label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        .card input,
+        .card textarea,
+        .card select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 7px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            box-sizing: border-box;
+        }
+
+        .menu-select {
+            min-height: 220px;
+        }
+
+        .menu-info {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .card button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 22px;
+            background: #8b4513;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .card button:hover {
+            background: #c05a16;
+        }
+
+        @media(max-width:600px) {
+            .card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>PIMPALE KETARAS</h1>
+    <p>Online Catering Booking</p>
+</header>
+
+<nav>
+    <a href="/">Home</a>
+    <a href="/menu">Menu</a>
+    <a href="/booking">Booking</a>
+    <a href="/contact">Contact</a>
+</nav>
+
+<div class="container">
+    <div class="card">
+
+        <h2>Book Your Catering</h2>
+        <p>आपल्या कार्यक्रमाची माहिती भरा.</p>
+
+        <form action="/booking" method="POST">
+
+            <label>Customer Name</label>
+            <input type="text" name="name"
+            placeholder="Enter your name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" name="phone"
+            placeholder="Enter mobile number" required>
+
+            <label>Event Date</label>
+            <input type="date" name="date" required>
+
+            <label>Number of Guests</label>
+            <input type="number" name="guests"
+            min="1" placeholder="Enter guests" required>
+
+            <label>Select Food Menu</label>
+
+            <p class="menu-info">
+                एकापेक्षा जास्त पदार्थ निवडण्यासाठी Ctrl दाबून पदार्थ निवडा.
+            </p>
+
+            <select name="menu" class="menu-select"
+            multiple required>
+
+                <optgroup label="VEG MENU">
+                    <option value="पुरी">पुरी</option>
+                    <option value="कुर्मा भाजी">कुर्मा भाजी</option>
+                    <option value="भात">भात</option>
+                    <option value="जीरा राईस">जीरा राईस</option>
+                    <option value="पुलाव">पुलाव</option>
+                    <option value="पापड">पापड</option>
+                    <option value="गुलाबजाम">गुलाबजाम</option>
+                    <option value="बासुंदी">बासुंदी</option>
+                    <option value="शिरा">शिरा</option>
+                    <option value="आमटी">आमटी</option>
+                    <option value="वरण">वरण</option>
+                    <option value="श्रीखंड">श्रीखंड</option>
+                </optgroup>
+
+                <optgroup label="NON-VEG MENU">
+                    <option value="चिकन मसाला">चिकन मसाला</option>
+                    <option value="चिकन फ्राय">चिकन फ्राय</option>
+                    <option value="मटण मसाला">मटण मसाला</option>
+                    <option value="चिकन बिर्याणी">चिकन बिर्याणी</option>
+                    <option value="जीरा राईस">जीरा राईस</option>
+                    <option value="चपाती">चपाती</option>
+                    <option value="सोलकढी">सोलकढी</option>
+                </optgroup>
+
+            </select>
+
+            <label>Event Address</label>
+            <textarea name="address"
+            placeholder="Enter event address" required></textarea>
+
+            <label>Additional Message</label>
+            <textarea name="message"
+            placeholder="Any special requirements"></textarea>
+
+            <button type="submit">
+                Submit Booking on WhatsApp
+            </button>
+
+        </form>
+
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 Pimpale Ketaras</p>
+</footer>
+
+</body>
+</html>
